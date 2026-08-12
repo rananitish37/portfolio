@@ -7,7 +7,7 @@ export const profile = {
   email: "rananitish37@gmail.com",
   phone: "+91 7634898214",
   github: "https://github.com/rananitish37",
-  linkedin: "linkedin.com/in/nitish-rana-094506247",
+  linkedin: "https://www.linkedin.com/in/nitish-rana-094506247/",
   resumeUrl: "/Nitish_Resume.pdf",
   status: "Open to backend / full stack opportunities",
 }
