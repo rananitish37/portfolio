@@ -1,9 +1,11 @@
+import { FolderGit2, ExternalLink } from "lucide-react"
 import { projects } from "../data/portfolioData"
 
 export default function Projects() {
   return (
-    <section id="projects" className="max-w-content mx-auto px-6 py-20 border-t border-line">
-      <div className="mb-10">
+    <section id="projects" className="max-w-content mx-auto px-6 py-20">
+      <div className="flex items-center gap-2.5 mb-10">
+        <FolderGit2 size={18} className="text-navy" />
         <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink">Things I've shipped on my own</h2>
       </div>
 
@@ -11,9 +13,16 @@ export default function Projects() {
         {projects.map((p) => (
           <div
             key={p.name}
-            className="border border-line rounded-2xl p-6 md:p-7 bg-white/40 hover:border-navy/40 transition-colors"
+            className="border border-line rounded-2xl p-6 md:p-7 bg-white card-lift hover:border-navy/30"
           >
-            <h3 className="font-display font-semibold text-lg text-ink">{p.name}</h3>
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="font-display font-semibold text-lg text-ink">{p.name}</h3>
+              {p.status && (
+                <span className="flex-shrink-0 inline-flex items-center gap-1.5 font-mono text-[10px] text-live bg-live/10 border border-live/25 rounded-full px-2.5 py-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-live" /> {p.status}
+                </span>
+              )}
+            </div>
             <p className="text-muted text-sm leading-relaxed mt-3">{p.description}</p>
 
             <ul className="mt-4 space-y-2">
@@ -41,9 +50,9 @@ export default function Projects() {
                 href={p.code}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block font-mono text-xs text-ink border-b border-ink/30 mt-5 hover:border-ink"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-ink border-b border-ink/30 mt-5 hover:border-ink pb-0.5"
               >
-                View source →
+                View source <ExternalLink size={12} />
               </a>
             )}
           </div>

@@ -1,5 +1,6 @@
 import { useState } from "react"
 import emailjs from "@emailjs/browser"
+import { Mail, Phone, MessageSquareText } from "lucide-react"
 import { profile } from "../data/portfolioData"
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
@@ -40,25 +41,29 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="max-w-content mx-auto px-6 py-20 border-t border-line">
+    <section id="contact" className="bg-white/60 border-y border-line">
+      <div className="max-w-content mx-auto px-6 py-20">
       <div className="grid md:grid-cols-[1fr_1.2fr] gap-14">
         <div>
-          <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink mb-4">Let's talk</h2>
+          <div className="flex items-center gap-2.5 mb-4">
+            <MessageSquareText size={18} className="text-navy" />
+            <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink">Let's talk</h2>
+          </div>
           <p className="text-muted text-[15px] leading-relaxed max-w-sm">
             Open to backend and full stack roles. Fastest way to reach me is email — I usually reply within a day.
           </p>
 
-          <div className="mt-8 space-y-2 font-mono text-sm">
-            <a href={`mailto:${profile.email}`} className="block text-ink hover:text-navy transition-colors">
-              {profile.email}
+          <div className="mt-8 space-y-3">
+            <a href={`mailto:${profile.email}`} className="flex items-center gap-2.5 font-mono text-sm text-ink hover:text-navy transition-colors">
+              <Mail size={15} className="text-amber" /> {profile.email}
             </a>
-            <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="block text-muted hover:text-navy transition-colors">
-              {profile.phone}
+            <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="flex items-center gap-2.5 font-mono text-sm text-muted hover:text-navy transition-colors">
+              <Phone size={15} className="text-amber" /> {profile.phone}
             </a>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 bg-paper border border-line rounded-2xl p-6 md:p-7 card-lift">
           <div>
             <label htmlFor="name" className="font-mono text-xs text-muted block mb-1.5">
               name
@@ -121,6 +126,7 @@ export default function Contact() {
             </p>
           )}
         </form>
+      </div>
       </div>
     </section>
   )
